@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">EL FINGA</string>
+    <string name="loading_title">EL FINGA</string>
+    <string name="loading_subtitle">Loading game…</string>
+    <string name="loading_checking">Preparing secure session…</string>
+    <string name="error_title_offline">No Connection</string>
+    <string name="error_message_offline">Check your Wi-Fi or mobile data, then try again.</string>
+    <string name="error_title_generic">Could Not Load Game</string>
+    <string name="error_message_generic">The game took too long to respond or encountered an error. Please try again.</string>
+    <string name="error_title_ssl">Secure Connection Failed</string>
+    <string name="error_message_ssl">The server certificate could not be verified. Connection was cancelled to keep you safe.</string>
+    <string name="error_title_server">Game Unavailable</string>
+    <string name="error_message_server">The game server returned an error (%1$d). Please try again shortly.</string>
+    <string name="error_title_renderer">Display Interrupted</string>
+    <string name="error_message_renderer">Your device paused the game renderer to free memory. Tap retry to reload.</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_press_back_again">Press back again to exit</string>
+    <string name="cd_game_emblem">EL FINGA emblem</string>
+    <string name="cd_error_icon">Connection error</string>
+    <string name="cd_retry_icon">Reload game</string>
+</resources>

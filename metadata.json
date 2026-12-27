@@ -1,0 +1,6 @@
+{
+  "name": "EL FINGA",
+  "description": "Lightweight landscape WebView wrapper for the EL FINGA WebGL game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
