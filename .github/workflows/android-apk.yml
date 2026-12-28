@@ -28,11 +28,30 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: true
-          log-accepted-android-sdk-licenses: false
-          packages: |
-            platform-tools
-            platforms;android-37.0
-            build-tools;37.0.0
+
+      - name: Install required Android SDK packages
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: sdkmanager not found"
+            exit 1
+          fi
+
+          set +o pipefail
+          yes | "$SDKMANAGER" \
+            "platform-tools" \
+            "platforms;android-37.0" \
+            "build-tools;37.0.0"
+          rc=${PIPESTATUS[1]}
+          set -o pipefail
+
+          if [ "$rc" -ne 0 ]; then
+            echo "ERROR: Android SDK package installation failed"
+            exit "$rc"
+          fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
